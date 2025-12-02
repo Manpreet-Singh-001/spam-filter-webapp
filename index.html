@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Spam Detector</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f3f3f3; padding:40px; }
+    .box { max-width:700px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    textarea{width:100%; padding:12px; min-height:120px; border-radius:8px; border:1px solid #ddd}
+    button{margin-top:10px;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff;border:none;cursor:pointer}
+    .result{margin-top:18px;padding:12px;background:#f6f9ff;border-left:6px solid #2ecc71;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>📧 Email / SMS Spam Detector</h2>
+
+    <form action="/predict" method="post">
+      <textarea name="message" placeholder="Paste your message here..."></textarea>
+      <br />
+      <button type="submit">Check</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+        <strong>Result:</strong> {{ prediction }}<br/>
+        <strong>Message:</strong> {{ user_message }}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
